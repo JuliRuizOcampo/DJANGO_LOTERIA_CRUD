@@ -1,0 +1,26 @@
+{% extends 'loteria/base.html' %}
+
+{% block title %}Detalle del registro{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Detalle del registro</h1>
+    <p class="description">Revisa la información del registro y utiliza las acciones para editar o volver a la lista.</p>
+
+    <dl>
+        <dt>ID</dt>
+        <dd>{{ registro.pk }}</dd>
+
+        <dt>Número</dt>
+        <dd>{{ registro.numero }}</dd>
+
+        <dt>Fecha</dt>
+        <dd>{{ registro.fecha }}</dd>
+    </dl>
+
+    <div class="buttons" style="margin-top: 24px; gap: 12px; display: flex; flex-wrap: wrap;">
+        <a class="btn btn-primary" href="{% url 'loteria:editar' registro.pk %}">Editar</a>
+        <a class="btn btn-secondary" href="{% url 'loteria:lista' %}">Volver a la lista</a>
+    </div>
+</div>
+{% endblock %}

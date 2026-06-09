@@ -1,0 +1,46 @@
+{% extends 'loteria/base.html' %}
+
+{% block title %}Lista de registros de lotería{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="top-actions">
+        <div>
+            <h1>Registros de lotería</h1>
+            <p class="description">Consulta todos los números registrados y administra los datos de cada sorteo.</p>
+        </div>
+        <a class="btn btn-primary" href="{% url 'loteria:registrar' %}">Registrar nuevo número</a>
+    </div>
+
+    {% if registros %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Número</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for registro in registros %}
+                        <tr>
+                            <td>{{ registro.pk }}</td>
+                            <td>{{ registro.numero }}</td>
+                            <td>{{ registro.fecha }}</td>
+                            <td class="actions">
+                                <a href="{% url 'loteria:detalle' registro.pk %}">Ver</a>
+                                <a href="{% url 'loteria:editar' registro.pk %}">Editar</a>
+                                <a href="{% url 'loteria:eliminar' registro.pk %}">Eliminar</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>No hay registros todavía. <a href="{% url 'loteria:registrar' %}">Crea el primero</a>.</p>
+    {% endif %}
+</div>
+{% endblock %}

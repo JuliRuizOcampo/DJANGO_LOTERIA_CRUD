@@ -1,0 +1,20 @@
+{% extends 'loteria/base.html' %}
+
+{% block title %}Confirmar eliminación{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Eliminar registro</h1>
+    <p class="description">Esta acción eliminará el registro definitivamente. Confirma si deseas borrar este número de lotería.</p>
+
+    <div class="card" style="padding: 20px; margin-top: 18px;">
+        <p>¿Estás seguro de que deseas eliminar el registro <strong>#{{ registro.pk }}</strong> con número <strong>{{ registro.numero }}</strong> y fecha <strong>{{ registro.fecha }}</strong>?</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button class="btn btn-danger" type="submit">Sí, eliminar</button>
+            <a class="btn btn-secondary" href="{% url 'loteria:lista' %}">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

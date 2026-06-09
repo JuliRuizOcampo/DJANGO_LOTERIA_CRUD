@@ -1,0 +1,16 @@
+{% extends 'loteria/base.html' %}
+
+{% block title %}Registro Exitoso{% endblock %}
+
+{% block content %}
+<div class="card" style="text-align: center;">
+    <p class="exito" style="color: #28a745; font-size: 52px; margin: 0 0 12px;">✔</p>
+    <h1>¡Registro Exitoso!</h1>
+    <p class="description">El número de lotería fue guardado correctamente.</p>
+
+    <div class="top-actions" style="justify-content: center; gap: 12px; margin-top: 24px;">
+        <a class="btn btn-primary" href="{% url 'loteria:registrar' %}">Registrar otro número</a>
+        <a class="btn btn-secondary" href="{% url 'loteria:lista' %}">Ver lista de registros</a>
+    </div>
+</div>
+{% endblock %}

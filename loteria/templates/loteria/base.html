@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Lotería{% endblock %}</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #eef2f7;
+            color: #1f2937;
+        }
+        .top-panel {
+            background: linear-gradient(135deg, #0d6efd 0%, #3b82f6 100%);
+            color: white;
+            padding: 18px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .top-panel .brand {
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+        .top-panel .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .top-panel a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.16);
+            transition: background 0.2s ease;
+        }
+        .top-panel a:hover {
+            background: rgba(255,255,255,0.32);
+        }
+        .container {
+            max-width: 1040px;
+            margin: 24px auto;
+            padding: 0 18px 36px;
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+        h1, h2, h3 {
+            margin-top: 0;
+            color: #111827;
+        }
+        p.description {
+            margin: 12px 0 24px;
+            color: #4b5563;
+            line-height: 1.65;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+        .btn-primary { background-color: #0d6efd; }
+        .btn-secondary { background-color: #6c757d; }
+        .btn-danger { background-color: #dc3545; }
+        .table-wrapper {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+        th, td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+        }
+        th { background-color: #f3f4f6; font-weight: 700; }
+        tr:hover { background-color: #fafbff; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; }
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 16px;
+            color: #111827;
+        }
+        .form-control:focus { outline: none; border-color: #0d6efd; box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15); }
+        .errorlist { color: #dc3545; margin: 8px 0 0; padding-left: 18px; }
+        .actions a { margin-right: 10px; }
+        .top-actions { margin-bottom: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+        .top-actions .small-info { color: #6b7280; }
+    </style>
+</head>
+<body>
+    <header class="top-panel">
+        <div class="brand">Lotería</div>
+        <nav class="nav-links">
+            <a href="{% url 'loteria:inicio' %}">Registrar</a>
+            <a href="{% url 'loteria:lista' %}">Registros</a>
+            <a href="/admin/">Admin</a>
+        </nav>
+    </header>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
